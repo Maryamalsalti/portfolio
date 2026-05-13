@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Name — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0e0e0e;
+    --bg2: #161616;
+    --bg3: #1e1e1e;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #f0ede8;
+    --muted: #888580;
+    --accent: #c8b89a;
+    --accent2: #7fb5a0;
+    --purple: #a89fdc;
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(14,14,14,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 20px; font-weight: 300;
+    letter-spacing: -0.5px; color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo span { font-style: italic; color: var(--accent); }
+  .nav-links { display: flex; gap: 4px; list-style: none; }
+  .nav-links a {
+    display: block; padding: 8px 16px; border-radius: 8px;
+    text-decoration: none; font-size: 13px; color: var(--muted);
+    transition: color 0.2s, background 0.2s; letter-spacing: 0.2px;
+  }
+  .nav-links a:hover { color: var(--text); background: var(--bg3); }
+  .nav-links a.active { color: var(--text); background: var(--bg3); }
+  .nav-cta {
+    padding: 8px 18px; border-radius: 8px;
+    border: 1px solid var(--border2);
+    background: none; color: var(--text);
+    font-size: 13px; font-family: var(--sans);
+    cursor: pointer; transition: all 0.2s;
+    text-decoration: none; letter-spacing: 0.2px;
+  }
+  .nav-cta:hover { background: var(--accent); color: #0e0e0e; border-color: var(--accent); }
+
+  /* ── SECTIONS ── */
+  section { padding: 120px 48px 80px; max-width: 1100px; margin: 0 auto; }
+  section:first-of-type { padding-top: 160px; }
+
+  .section-label {
+    display: inline-block; font-size: 11px; font-weight: 500;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; padding-top: 100px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--muted); margin-bottom: 32px;
+  }
+  .dot-live {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent2); display: inline-block;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .hero-headline {
+    font-family: var(--serif);
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 300; line-height: 1.0;
+    letter-spacing: -3px; margin-bottom: 36px;
+  }
+  .hero-headline em {
+    font-style: italic; color: var(--accent);
+  }
+  .hero-row {
+    display: flex; align-items: flex-end;
+    justify-content: space-between; gap: 40px; flex-wrap: wrap;
+  }
+  .hero-desc {
+    font-size: 16px; color: var(--muted);
+    max-width: 420px; line-height: 1.8;
+  }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .chip {
+    font-size: 12px; padding: 5px 14px; border-radius: 20px;
+    border: 1px solid var(--border2); color: var(--muted);
+    letter-spacing: 0.3px;
+  }
+  .chip.green { border-color: rgba(127,181,160,0.4); color: var(--accent2); }
+  .chip.warm { border-color: rgba(200,184,154,0.4); color: var(--accent); }
+  .chip.purple { border-color: rgba(168,159,220,0.4); color: var(--purple); }
+
+  .hero-stats {
+    display: flex; gap: 36px; padding: 24px 0; border-top: 1px solid var(--border);
+    margin-top: 64px;
+  }
+  .stat { }
+  .stat-num {
+    font-family: var(--serif); font-size: 32px;
+    font-weight: 300; color: var(--text);
+    letter-spacing: -1px;
+  }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px; margin-top: 8px;
+  }
+  .project-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s;
+    cursor: pointer;
+  }
+  .project-card:hover {
+    border-color: var(--border2);
+    transform: translateY(-2px);
+  }
+  .project-card.featured {
+    grid-column: span 2;
+    display: grid; grid-template-columns: 1fr 1fr;
+  }
+  .card-thumb {
+    height: 220px; display: flex; align-items: center;
+    justify-content: center; font-size: 48px;
+    background: var(--bg3); position: relative; overflow: hidden;
+  }
+  .project-card.featured .card-thumb { height: 100%; min-height: 240px; }
+  .card-year {
+    position: absolute; top: 14px; right: 14px;
+    font-size: 11px; color: var(--muted);
+    background: var(--bg2); padding: 3px 10px; border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .card-body { padding: 20px 22px 22px; }
+  .card-type {
+    font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 8px;
+  }
+  .card-title {
+    font-family: var(--serif); font-size: 22px; font-weight: 300;
+    letter-spacing: -0.5px; margin-bottom: 8px; line-height: 1.2;
+  }
+  .card-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .card-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
+  .tag {
+    font-size: 11px; padding: 3px 10px; border-radius: 10px;
+    background: var(--bg3); color: var(--muted); border: 1px solid var(--border);
+  }
+  .card-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 16px; font-size: 12px; color: var(--accent);
+    text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .card-link:hover { border-color: var(--accent); }
+
+  /* ── PROCESS ── */
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; margin-top: 12px;
+  }
+  .process-step {
+    background: var(--bg2); padding: 24px;
+  }
+  .step-num {
+    font-family: var(--serif); font-size: 32px; font-weight: 300;
+    color: var(--border2); margin-bottom: 12px;
+  }
+  .step-title { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+  .step-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* ── PHOTOGRAPHY ── */
+  .photo-layout {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 260px 260px;
+    gap: 10px; margin-top: 8px;
+  }
+  .photo-cell {
+    border-radius: 12px; overflow: hidden;
+    background: var(--bg3); position: relative;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px; cursor: pointer;
+    border: 1px solid var(--border);
+    transition: border-color 0.25s;
+  }
+  .photo-cell:hover { border-color: var(--border2); }
+  .photo-cell.tall { grid-row: span 2; }
+  .photo-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 14px 16px;
+    background: linear-gradient(transparent, rgba(14,14,14,0.9));
+    font-size: 12px; color: var(--muted);
+  }
+  .photo-caption strong { color: var(--text); display: block; font-size: 13px; font-weight: 500; }
+
+  /* ── ABOUT ── */
+  .about-layout {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 48px; align-items: start;
+  }
+  .about-bio {
+    font-family: var(--serif); font-size: 22px; font-weight: 300;
+    line-height: 1.6; letter-spacing: -0.3px; color: var(--text);
+  }
+  .about-bio em { font-style: italic; color: var(--accent); }
+  .about-details p {
+    font-size: 14px; color: var(--muted); line-height: 1.8; margin-bottom: 28px;
+  }
+  .skills-list { list-style: none; margin-top: 8px; }
+  .skills-list li {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 0; border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .skill-name { color: var(--text); }
+  .skill-bar-wrap {
+    flex: 1; margin: 0 16px; height: 3px;
+    background: var(--bg3); border-radius: 2px; overflow: hidden;
+  }
+  .skill-bar-fill { height: 100%; border-radius: 2px; }
+  .skill-pct { font-size: 12px; color: var(--muted); min-width: 32px; text-align: right; }
+
+  .tools-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .tool-badge {
+    font-size: 12px; padding: 5px 14px; border-radius: 8px;
+    background: var(--bg3); color: var(--muted);
+    border: 1px solid var(--border);
+  }
+
+  /* ── CONTACT ── */
+  #contact { border-top: 1px solid var(--border); }
+  .contact-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+  }
+  .contact-headline {
+    font-family: var(--serif); font-size: 40px; font-weight: 300;
+    line-height: 1.1; letter-spacing: -1px; margin-bottom: 16px;
+  }
+  .contact-headline em { font-style: italic; color: var(--accent); }
+  .contact-sub { font-size: 14px; color: var(--muted); line-height: 1.8; }
+  .contact-links { list-style: none; margin-top: 8px; }
+  .contact-links li {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 0; border-bottom: 1px solid var(--border);
+  }
+  .contact-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--bg3); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .contact-info { flex: 1; }
+  .contact-platform { font-size: 11px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+  .contact-handle { font-size: 14px; color: var(--text); margin-top: 1px; }
+  .copy-btn {
+    padding: 6px 14px; border-radius: 8px;
+    background: none; border: 1px solid var(--border);
+    color: var(--muted); font-size: 12px;
+    cursor: pointer; font-family: var(--sans);
+    transition: all 0.2s;
+  }
+  .copy-btn:hover { border-color: var(--border2); color: var(--text); }
+  .copy-btn.done { border-color: var(--accent2); color: var(--accent2); }
+
+  .avail-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 10px;
+    border: 1px solid rgba(127,181,160,0.3);
+    background: rgba(127,181,160,0.05);
+    font-size: 13px; color: var(--accent2); margin-bottom: 24px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    max-width: 1100px; margin: 0 auto;
+    padding: 32px 48px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  footer span { font-size: 12px; color: var(--muted); }
+
+  /* ── DIVIDERS ── */
+  .section-divider {
+    max-width: 1100px; margin: 0 auto;
+    border: none; border-top: 1px solid var(--border);
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 3px; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    section { padding: 100px 20px 60px; }
+    .hero-headline { font-size: 52px; letter-spacing: -2px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; display: block; }
+    .about-layout { grid-template-columns: 1fr; gap: 32px; }
+    .contact-layout { grid-template-columns: 1fr; gap: 32px; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .photo-layout { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .photo-cell.tall { grid-row: span 1; }
+    .hero-stats { gap: 20px; }
+    footer { padding: 24px 20px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home" class="nav-logo">Your <span>Name</span></a>
+  <ul class="nav-links">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#work">UI/UX</a></li>
+    <li><a href="#photography">Photography</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get in touch</a>
+</nav>
+
+
+<!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+<section id="home">
+  <div class="hero-eyebrow">
+    <span class="dot-live"></span>
+    Available for opportunities — Muscat, Oman
+  </div>
+  <h1 class="hero-headline">
+    Design.<br>
+    <em>Capture.</em><br>
+    Create.
+  </h1>
+  <div class="hero-row">
+    <div>
+      <p class="hero-desc">
+        UI/UX Designer & Photographer crafting visual experiences — from pixel-perfect interfaces to compelling imagery. I bridge the gap between beautiful and functional.
+      </p>
+      <div class="hero-chips">
+        <span class="chip green">UI/UX Design</span>
+        <span class="chip warm">Photography</span>
+        <span class="chip purple">User Research</span>
+        <span class="chip">Figma</span>
+        <span class="chip">Visual Storytelling</span>
+        <span class="chip">Prototyping</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">5+</div>
+      <div class="stat-label">Years experience</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">20+</div>
+      <div class="stat-label">Projects delivered</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">8</div>
+      <div class="stat-label">Happy clients</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">IT</div>
+      <div class="stat-label">Specialization</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════ UIUX WORK ═══════════════════════════════ -->
+<section id="work">
+  <span class="section-label">UI/UX Design</span>
+  <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom: 32px;">
+    <h2 style="font-family:var(--serif); font-size:36px; font-weight:300; letter-spacing:-1px; line-height:1.1;">
+      Selected projects
+    </h2>
+    <span style="font-size:13px; color:var(--muted);">6 projects</span>
+  </div>
+
+  <div class="projects-grid">
+    <!-- FEATURED -->
+    <div class="project-card featured">
+      <div class="card-thumb" style="font-size:64px; background: linear-gradient(135deg, #1a1025 0%, #2a1f4a 100%);">
+        🎨
+        <span class="card-year">2024</span>
+      </div>
+      <div class="card-body">
+        <div class="card-type">Mobile App — Featured</div>
+        <h3 class="card-title">Project Name One</h3>
+        <p class="card-desc">
+          Describe the project here — what problem did you solve? Who was the user? What was the impact? 2–3 sentences max.
+        </p>
+        <div class="card-tags">
+          <span class="tag">User Research</span>
+          <span class="tag">Wireframing</span>
+          <span class="tag">Prototyping</span>
+          <span class="tag">Figma</span>
+        </div>
+        <a href="#" class="card-link">View case study →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="card-thumb" style="background: linear-gradient(135deg, #0d1f1a 0%, #1a3d30 100%);">🖥️<span class="card-year">2024</span></div>
+      <div class="card-body">
+        <div class="card-type">Dashboard</div>
+        <h3 class="card-title">Project Name Two</h3>
+        <p class="card-desc">Short description of the problem and your solution.</p>
+        <div class="card-tags"><span class="tag">Web App</span><span class="tag">Data Viz</span></div>
+        <a href="#" class="card-link">View case study →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="card-thumb" style="background: linear-gradient(135deg, #1f1505 0%, #3d2b0d 100%);">🛒<span class="card-year">2023</span></div>
+      <div class="card-body">
+        <div class="card-type">E-commerce</div>
+        <h3 class="card-title">Project Name Three</h3>
+        <p class="card-desc">Short description of the problem and your solution.</p>
+        <div class="card-tags"><span class="tag">E-commerce</span><span class="tag">UX Research</span></div>
+        <a href="#" class="card-link">View case study →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="card-thumb" style="background: linear-gradient(135deg, #121220 0%, #242450 100%);">💬<span class="card-year">2023</span></div>
+      <div class="card-body">
+        <div class="card-type">Web App</div>
+        <h3 class="card-title">Project Name Four</h3>
+        <p class="card-desc">Short description of the problem and your solution.</p>
+        <div class="card-tags"><span class="tag">SaaS</span><span class="tag">Figma</span></div>
+        <a href="#" class="card-link">View case study →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="card-thumb" style="background: linear-gradient(135deg, #1a0a0a 0%, #3d1414 100%);">📊<span class="card-year">2022</span></div>
+      <div class="card-body">
+        <div class="card-type">Analytics Platform</div>
+        <h3 class="card-title">Project Name Five</h3>
+        <p class="card-desc">Short description of the problem and your solution.</p>
+        <div class="card-tags"><span class="tag">B2B</span><span class="tag">Charts</span></div>
+        <a href="#" class="card-link">View case study →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROCESS -->
+  <div style="margin-top: 60px;">
+    <span class="section-label">My process</span>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <div class="step-title">Research</div>
+        <div class="step-desc">Understanding users, goals, and constraints before touching Figma.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <div class="step-title">Define</div>
+        <div class="step-desc">Synthesizing findings into clear problem statements and personas.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <div class="step-title">Design</div>
+        <div class="step-desc">Wireframes → high-fidelity mockups → interactive prototypes.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <div class="step-title">Iterate</div>
+        <div class="step-desc">Testing, feedback loops, and refining until it truly works.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════ PHOTOGRAPHY ═══════════════════════════════ -->
+<section id="photography">
+  <span class="section-label">Photography</span>
+  <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom: 32px;">
+    <h2 style="font-family:var(--serif); font-size:36px; font-weight:300; letter-spacing:-1px;">
+      Through the lens
+    </h2>
+    <p style="font-size:13px; color:var(--muted); max-width:280px; text-align:right; line-height:1.7;">
+      Photography informs my design eye — composition, light, and emotion translate directly into better interfaces.
+    </p>
+  </div>
+
+  <div class="photo-layout">
+    <div class="photo-cell tall" style="font-size:52px;">📦
+      <div class="photo-caption"><strong>Product Photography</strong>Add your best product shot</div>
+    </div>
+    <div class="photo-cell" style="font-size:40px;">🌆
+      <div class="photo-caption"><strong>Urban</strong>City and architecture</div>
+    </div>
+    <div class="photo-cell" style="font-size:40px;">👤
+      <div class="photo-caption"><strong>Portraits</strong>People and stories</div>
+    </div>
+    <div class="photo-cell" style="font-size:40px;">🌿
+      <div class="photo-caption"><strong>Nature</strong>Light and texture</div>
+    </div>
+    <div class="photo-cell" style="font-size:40px;">✨
+      <div class="photo-caption"><strong>Events</strong>Captured moments</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 28px; padding: 20px 24px; border: 1px solid var(--border); border-radius: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+    <div>
+      <div style="font-size:14px; font-weight:500; margin-bottom:4px;">See more on Instagram</div>
+      <div style="font-size:13px; color:var(--muted);">@yourhandle — behind the scenes + new work</div>
+    </div>
+    <a href="#" class="nav-cta">Follow →</a>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════ ABOUT ═══════════════════════════════ -->
+<section id="about">
+  <span class="section-label">About me</span>
+  <div class="about-layout">
+    <div>
+      <p class="about-bio">
+        I'm a UI/UX designer with an <em>IT background</em> and a passion for photography. I believe beautiful design and compelling visuals tell the same story — just through different mediums.
+      </p>
+      <div style="margin-top: 32px;">
+        <span class="section-label">Tools & Skills</span>
+        <ul class="skills-list">
+          <li>
+            <span class="skill-name">Figma / Prototyping</span>
+            <div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:90%; background:var(--purple);"></div></div>
+            <span class="skill-pct">90%</span>
+          </li>
+          <li>
+            <span class="skill-name">User Research</span>
+            <div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:80%; background:var(--accent2);"></div></div>
+            <span class="skill-pct">80%</span>
+          </li>
+          <li>
+            <span class="skill-name">Photography</span>
+            <div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:88%; background:var(--accent);"></div></div>
+            <span class="skill-pct">88%</span>
+          </li>
+          <li>
+            <span class="skill-name">Photo Editing</span>
+            <div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:75%; background:var(--accent);"></div></div>
+            <span class="skill-pct">75%</span>
+          </li>
+          <li>
+            <span class="skill-name">HTML / CSS</span>
+            <div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:65%; background:var(--purple);"></div></div>
+            <span class="skill-pct">65%</span>
+          </li>
+        </ul>
+        <div class="tools-row">
+          <span class="tool-badge">Figma</span>
+          <span class="tool-badge">Adobe XD</span>
+          <span class="tool-badge">Lightroom</span>
+          <span class="tool-badge">Photoshop</span>
+          <span class="tool-badge">Notion</span>
+          <span class="tool-badge">Miro</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-details">
+      <div style="width:100%; aspect-ratio:4/3; background:var(--bg3); border-radius:16px; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:48px; margin-bottom:28px;">🧑‍💻</div>
+      <p>
+        Replace this with a short paragraph about your background, what you studied, and what kind of work excites you. Keep it personal and genuine.
+      </p>
+      <p style="margin-top: 16px;">
+        When I'm not designing interfaces, I'm out with my camera — finding the same principles of composition and storytelling in the real world.
+      </p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:24px;">
+        <div style="padding:14px; background:var(--bg3); border-radius:10px; border:1px solid var(--border);">
+          <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">Based in</div>
+          <div style="font-size:14px; font-weight:500;">Muscat, Oman 🇴🇲</div>
+        </div>
+        <div style="padding:14px; background:var(--bg3); border-radius:10px; border:1px solid var(--border);">
+          <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">Open to</div>
+          <div style="font-size:14px; font-weight:500;">Full-time & Freelance</div>
+        </div>
+        <div style="padding:14px; background:var(--bg3); border-radius:10px; border:1px solid var(--border);">
+          <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">Specialization</div>
+          <div style="font-size:14px; font-weight:500;">UI/UX + IT</div>
+        </div>
+        <div style="padding:14px; background:var(--bg3); border-radius:10px; border:1px solid var(--border);">
+          <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">Languages</div>
+          <div style="font-size:14px; font-weight:500;">Arabic & English</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════ CONTACT ═══════════════════════════════ -->
+<section id="contact">
+  <div class="contact-layout">
+    <div>
+      <div class="avail-badge"><span class="dot-live"></span> Open to work</div>
+      <h2 class="contact-headline">Let's build something <em>great</em> together</h2>
+      <p class="contact-sub">Whether you have a project in mind, a full-time role, or just want to say hello — my inbox is open.</p>
+    </div>
+    <div>
+      <ul class="contact-links">
+        <li>
+          <div class="contact-icon">📧</div>
+          <div class="contact-info">
+            <div class="contact-platform">Email</div>
+            <div class="contact-handle">your@email.com</div>
+          </div>
+          <button class="copy-btn" onclick="copyContact('your@email.com', this)">Copy</button>
+        </li>
+        <li>
+          <div class="contact-icon">💼</div>
+          <div class="contact-info">
+            <div class="contact-platform">LinkedIn</div>
+            <div class="contact-handle">linkedin.com/in/yourname</div>
+          </div>
+          <button class="copy-btn" onclick="copyContact('linkedin.com/in/yourname', this)">Copy</button>
+        </li>
+        <li>
+          <div class="contact-icon">🎨</div>
+          <div class="contact-info">
+            <div class="contact-platform">Behance</div>
+            <div class="contact-handle">behance.net/yourname</div>
+          </div>
+          <button class="copy-btn" onclick="copyContact('behance.net/yourname', this)">Copy</button>
+        </li>
+        <li>
+          <div class="contact-icon">📸</div>
+          <div class="contact-info">
+            <div class="contact-platform">Instagram</div>
+            <div class="contact-handle">@yourhandle</div>
+          </div>
+          <button class="copy-btn" onclick="copyContact('@yourhandle', this)">Copy</button>
+        </li>
+      </ul>
+      <a href="mailto:your@email.com" class="nav-cta" style="display:inline-block; margin-top:20px; width:100%; text-align:center; padding:14px;">
+        Send me a message →
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Your Name — All rights reserved</span>
+  <span>UI/UX Designer & Photographer · Muscat, Oman</span>
+</footer>
+
+<script>
+  // Active nav on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) cur = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+    });
+  });
+
+  // Copy contact
+  function copyContact(text, btn) {
+    navigator.clipboard.writeText(text).catch(() => {});
+    btn.textContent = 'Copied!';
+    btn.classList.add('done');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1800);
+  }
+</script>
+</body>
+</html>
